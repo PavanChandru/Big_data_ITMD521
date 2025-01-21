@@ -41,7 +41,7 @@ If you have a Mac - install `brew` and provide a screenshot of the output of the
 
 For Windows, place a screenshot of the version command output for: `winget --version`.
 
-![**}(./images/WinGet_Screenshot.png)]
+![**](./WinGet_Screenshot.png)
 
 ### Commands to run and install all the software
 
@@ -82,6 +82,8 @@ On Windows, Microsoft provides a [Windows Terminal](https://www.microsoft.com/en
 
 Open the Windows Terminal and select from the drop down arrow, the ABOUT tab, and take a screenshot of the version output
 
+![*Windows Terminal*](./Powershell_screenshot.png)
+
 On MacOS, there is a terminal called [iterm2](https://iterm2.com/ "MacOS shell terminal").
 
 Open the `iterm2` Terminal and from the File > About section take a screenshot of the version output.
@@ -114,12 +116,15 @@ We will be installing an text editor or and IDE for all of our coding and config
 Take a screenshot from the ABOUT tab or commandline `--version` output of your installed IDE.
 
 Take a screenshot from the ABOUT tab in your IDE to show the installed version
+![**](VS_code_version.png)
 
 ### Install Git Client for Version Control
 
 Version Control is vital to modern software development and we will be using our Package Manger to install the Git Client for our respective operating systems. **Note**, this is different from the GitHub Desktop tool, which we will not be using this semester.
 
 Take a screenshot of the output of the command: `git --version`
+
+![**](./Git_version.png)
 
 #### Configure Git Client
 
@@ -142,7 +147,7 @@ git config --global user.email "hajek@iit.edu"
 If you do not already have VirtualBox 7.x installed, use your package manager to install VirtualBox.  VirtualBox will be our virtualization platform we are using this semester.  It is a robust opensource product and can be used to create and host machines on our local systems.  It has integration with automation tools such as Packer and Vagrant from HashiCorp.
 
 Take a screenshot of the VirtualBox > Help > About VirtualBox output or from the Terminal: `vboxmanage --version` (Windows or Intel MacOS)
-
+![**](./Virtual_box_version.png)
 For those using an M1 Mac we will require a [Pro License from Parallels](https://www.parallels.com/products/desktop/pro/ "Pro License form parallels.com website").
 
 Take a screenshot of Parallels Desktop > About Parallels Desktop or from the terminal : `prlctl --version` (Works on any version of Parallels)
@@ -157,6 +162,8 @@ Using your package manager, install the latest version of [Vagrant](https://vagr
 
 Take a screenshot of the output of the command: `vagrant --version`
 
+![**](./Vagrant_version.png)
+
 ### Install Packer.io
 
 Packer is another automation tool from HashiCorp.  Whereas Vagrant was for running virtual machines, Packer's job is to build virtual machine images from a template language.  This tool allows fast infrastructure deployment, multi-provider portability, improved stability, and greater testability.
@@ -164,6 +171,8 @@ Packer is another automation tool from HashiCorp.  Whereas Vagrant was for runni
 Using a package manager, install the latest version of [Packer](https://packer.io "Packer install site"). If you have a version > 1.6.x you will be ok. Note, if on Linux, do not use the built in package manager as these versions of Vagrant and Packer are too old and unmaintained.  
 
 Take a screenshot of the output of the command: `packer --version`
+
+![**](./Packer_version.png)
 
 ### Final deliverable to Blackboard
 
