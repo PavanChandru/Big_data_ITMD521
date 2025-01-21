@@ -1,5 +1,6 @@
 # pavan chandramouleswara
 ![*My-Photo*](./images/me.jpg "Hey, that's me")
+![*Vegito*](./images/vegito.png "Vegito")
 
 ## Where are you from???
 
@@ -15,4 +16,4 @@ My first computing device was a [gameboy](https://en.wikipedia.org/wiki/Game_Boy
 
 ## Something Interesting About you
 
-I am also interested in sports. I was the captain for two sports cricket and kho-kho in my high school for which i played as the captain for my school team. It astonishes me as well that I won both the matches.
+I love to play sports, especially cricket and football. I was the captain of the cricket team during my high school, and that was the first tournament where our school won the cup. Everyone from the school remembers me to this day because of this incident.
