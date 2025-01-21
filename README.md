@@ -1,5 +1,5 @@
 # pavan chandramouleswara
-![*My-Photo](./images/me.jpg "Hey, that's me")
+![*My-Photo*](./images/me.jpg "Hey, that's me")
 
 ## Where are you from???
 

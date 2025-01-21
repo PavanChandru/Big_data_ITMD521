@@ -41,6 +41,8 @@ If you have a Mac - install `brew` and provide a screenshot of the output of the
 
 For Windows, place a screenshot of the version command output for: `winget --version`.
 
+![**}(./images/WinGet_Screenshot.png)]
+
 ### Commands to run and install all the software
 
 **NOTE** if you have any of this software already installed, you do not need to reinstall it -- but it wouldn't hurt to upgrade everything so that we are all on the same versions. Adjust accordingly if you are using your own custom software. You can use VMware if you would like, but it doesn't hurt to be exposed to VirtualBox.
