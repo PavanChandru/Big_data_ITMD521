@@ -4,7 +4,7 @@
 
 ## Where are you from???
 
-Ever heard of RCB club ? I am from Bengaluru, the biggest city in Karnataka.
+Ever heard of RCB cricket club ? I am from Bengaluru, the biggest city in Karnataka, India.
 
 ## IT interest
 
