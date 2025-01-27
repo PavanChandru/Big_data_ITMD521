@@ -41,7 +41,7 @@ If you have a Mac - install `brew` and provide a screenshot of the output of the
 
 For Windows, place a screenshot of the version command output for: `winget --version`.
 
-![**](./WinGet_Screenshot.png)
+![**](/itmd521/images/WinGet_Screenshot.png.png)
 
 ### Commands to run and install all the software
 
@@ -82,7 +82,7 @@ On Windows, Microsoft provides a [Windows Terminal](https://www.microsoft.com/en
 
 Open the Windows Terminal and select from the drop down arrow, the ABOUT tab, and take a screenshot of the version output
 
-![*Windows Terminal*](./Powershell_screenshot.png)
+![*Windows Terminal*](/itmd521/images/Powershell_screenshot.png)
 
 On MacOS, there is a terminal called [iterm2](https://iterm2.com/ "MacOS shell terminal").
 
@@ -124,7 +124,7 @@ Version Control is vital to modern software development and we will be using our
 
 Take a screenshot of the output of the command: `git --version`
 
-![**](./Git_version.png)
+![**](/itmd521/images/Git_version.png)
 
 #### Configure Git Client
 
@@ -162,7 +162,7 @@ Using your package manager, install the latest version of [Vagrant](https://vagr
 
 Take a screenshot of the output of the command: `vagrant --version`
 
-![**](./Vagrant_version.png)
+![**](/itmd521/images/Vagrant_version.png)
 
 ### Install Packer.io
 
@@ -172,7 +172,7 @@ Using a package manager, install the latest version of [Packer](https://packer.i
 
 Take a screenshot of the output of the command: `packer --version`
 
-![**](./Packer_version.png)
+![**](/itmd521/images/Packer_version.png)
 
 ### Final deliverable to Blackboard
 
