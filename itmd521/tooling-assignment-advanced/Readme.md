@@ -39,8 +39,12 @@ No need to show the clone action -- just the results of the `ls` command of the 
 Image goes here
 ![alt text](images/private-repo-cloned.png)
 ## Output of vagrant box list command
-![alt text](images/vagrantbox-list.png)
+
+
 After completing this tutorial take a screenshot of the output of the command ```vagrant box list```
+![alt text](images/vagrantbox-list.png)
+
+
 
 ## Deliverable
 
