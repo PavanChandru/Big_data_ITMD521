@@ -42,6 +42,7 @@ Make sure the `vagrant@your-initials` is in the screenshot
 ### PySpark ScreenShot
 
 Place PySpark screenshot here
+![alt text](images/pyspark-output.png)
 
 ### SBT build Output Screenshot
 
