@@ -1,5 +1,5 @@
  // Name of the package
- name := "main/scala/chapter2"
+ name := "~/LearningSparkV2/chapter2/py/src/data/mnm_dataset.csv"
  // Version of our package
  version := "1.0"
  // Version of Scala
