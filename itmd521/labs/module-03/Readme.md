@@ -46,6 +46,7 @@ Place PySpark screenshot here
 ### SBT build Output Screenshot
 
 Place screenshot here
+![alt text](images/sbt-version.png)
 
 ### Spark Scala ScreenShot
 
