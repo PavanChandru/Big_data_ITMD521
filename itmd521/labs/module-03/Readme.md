@@ -52,6 +52,7 @@ Place screenshot here
 ### Spark Scala ScreenShot
 
 Place Scala screenshot here
+![alt text](images/scala-output.png)
 
 ## First Deliverable
 
