@@ -38,6 +38,12 @@ No need to show the clone action -- just the results of the `ls` command of the 
 
 Image goes here
 ![alt text](images/cloned-repo-inside-vagrant.png)
+This above picture shows that I have cloned it inside my vagrant.
+
+This below picture which was uploaded previously was also my repo but I had put a screenshot of my cloned repo :
+cd pchandramouleswara and then ls pchandramouleswara
+![alt text](images/private-repo-cloned.png)
+
 ## Output of vagrant box list command
 
 
