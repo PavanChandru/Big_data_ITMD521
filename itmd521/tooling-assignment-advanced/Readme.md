@@ -37,7 +37,7 @@ Execute command: `python3 -V`
 No need to show the clone action -- just the results of the `ls` command of the cloned directories content
 
 Image goes here
-![alt text](images/private-repo-cloned.png)
+![alt text](images/cloned-repo-inside-vagrant.png)
 ## Output of vagrant box list command
 
 
