@@ -3,7 +3,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType
 
 # Get file path from command-line argument
-file_path = sys.argv[1]
+file_path = sys.argv[1]  # Get the file path from the command line argument
 
 # Initializing a SparkSession
 spark_session = SparkSession.builder \
@@ -14,7 +14,7 @@ spark_session = SparkSession.builder \
 df_inferred = spark_session.read.option("header", True).csv(file_path)
 print("DataFrame with inferred schema:")
 df_inferred.printSchema()
-print("Number of records:", df_inferred.count())
+print("Number of records:", df_inferred.count())  # .count() to display the number of records
 
 # Creating schema programmatically and reading CSV
 schema_fields = [
@@ -32,27 +32,21 @@ schema_fields = [
     StructField("birthyear", StringType(), True)
 ]
 programmatic_schema = StructType(schema_fields)
-df_programmatic = spark_session.read.option("header", True).schema(programmatic_schema).csv("Divvy_Trips_2015-Q1.csv")
+df_programmatic = spark_session.read.option("header", True).schema(programmatic_schema).csv(file_path)
 print("\nDataFrame with programmatically created schema:")
 df_programmatic.printSchema()
-print("Number of records:", df_programmatic.count())
+print("Number of records:", df_programmatic.count())  # .count() to display the number of records
 
 # Attaching schema via DDL and reading CSV
-ddl_schema_str = "trip_id INT, starttime STRING, stoptime STRING, bikeid INT, tripduration INT, from_station_id INT, from_station_name STRING, to_station_id INT, to_station_name STRING, usertype STRING, gender STRING, birthyear STRING"
-df_ddl = spark_session.read.option("header", True).schema(ddl_schema_str).csv("Divvy_Trips_2015-Q1.csv")
+ddl_schema_str = """
+trip_id INT, starttime STRING, stoptime STRING, bikeid INT, tripduration INT, 
+from_station_id INT, from_station_name STRING, to_station_id INT, to_station_name STRING, 
+usertype STRING, gender STRING, birthyear STRING
+"""
+df_ddl = spark_session.read.option("header", True).schema(ddl_schema_str).csv(file_path)
 print("\nDataFrame with schema attached via DDL:")
 df_ddl.printSchema()
-print("Number of records:", df_ddl.count())
-
-# Selecting Gender and filtering
-df_filtered = df_ddl.select("gender").filter((df_ddl["gender"] == "Female") | (df_ddl["gender"] == "Male"))
-print("\nFiltered DataFrame:")
-df_filtered.show(10)
-
-# GroupingBy station to
-df_grouped = df_ddl.groupBy("to_station_name").count()
-print("\nGrouped DataFrame:")
-df_grouped.show(10)
+print("Number of records:", df_ddl.count())  # .count() to display the number of records
 
 # Stopping SparkSession
 spark_session.stop()
