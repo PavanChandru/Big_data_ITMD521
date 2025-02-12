@@ -45,14 +45,17 @@ Add the required screenshots here:
 ### Screenshot of the printSchema inferred in Python
 
 Screenshot goes here
+![alt text](images/inferred.png)
 
 ### Screenshot of the printSchema programmatically in Python
 
 Screenshot goes here
+![alt text](images/programmatically.png)
 
 ### Screenshot of the printSchema via DDL in Python
 
 Screenshot goes here
+![alt text](images/ddl.png)
 
 ### Deliverable
 
