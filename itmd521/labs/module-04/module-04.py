@@ -1,13 +1,16 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType
 
+# Get file path from command-line argument
+file_path = sys.argv[1]
+
 # Initializing a SparkSession
 spark_session = SparkSession.builder \
     .appName("Divvy Trips Analysis") \
     .getOrCreate()
 
 # Reading CSV data with inferred schema
-df_inferred = spark_session.read.option("header", True).csv("Divvy_Trips_2015-Q1.csv")
+df_inferred = spark_session.read.option("header", True).csv("file_path")
 print("DataFrame with inferred schema:")
 df_inferred.printSchema()
 print("Number of records:", df_inferred.count())
