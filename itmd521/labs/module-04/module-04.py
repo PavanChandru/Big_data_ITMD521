@@ -11,7 +11,7 @@ spark_session = SparkSession.builder \
     .getOrCreate()
 
 # Reading CSV data with inferred schema
-df_inferred = spark_session.read.option("header", True).csv("file_path")
+df_inferred = spark_session.read.option("header", True).csv(file_path)
 print("DataFrame with inferred schema:")
 df_inferred.printSchema()
 print("Number of records:", df_inferred.count())
