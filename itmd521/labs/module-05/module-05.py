@@ -20,7 +20,7 @@ distinct_values_2018.show()
 
 ans = (df_fire_calls
        .select("CallType")
-       .where(col("CallType").isNotNull() and col("CallDate").like("%2018%"))
+       .where(col("CallType").isNotNull() & col("CallDate").like("%2018%"))
        .distinct()
        )
 ans.show()
