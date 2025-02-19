@@ -29,9 +29,9 @@ ans.show()
 
 # Q2: What months within the year 2018 saw the highest number of fire calls?
 fire_calls_2018 = df_fire_calls.filter(col("CallDate").like("%2018%"))
-fire_calls_2018 = fire_calls_2018.withColumn("CallDate", to_timestamp(col("CallDate"), "mm/dd/yyyy"))
+fire_calls_2018 = fire_calls_2018.withColumn("CallDate", to_timestamp(col("CallDate"), "MM/dd/yyyy"))
 fire_calls_2018 = fire_calls_2018.withColumn("Month", month("CallDate"))
-highest_calls_month = fire_calls_2018.groupBy("Month").count().orderBy(desc("count()"))
+highest_calls_month = fire_calls_2018.groupBy("Month").count().orderBy(desc("count"))
 highest_calls_month.show()
 
 # Q3: Which neighborhood in San Francisco generated the most fire calls in 2018?
