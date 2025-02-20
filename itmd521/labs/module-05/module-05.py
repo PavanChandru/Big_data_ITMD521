@@ -32,11 +32,7 @@ Then I have stored the result in the ans an have used .show() to display the res
 
 
 # Q2: What months within the year 2018 saw the highest number of fire calls?
-fire_calls_2018 = df_fire_calls.filter(col("CallDate").like("%2018%"))
-fire_calls_2018 = fire_calls_2018.withColumn("CallDate", to_timestamp(col("CallDate"), "MM/dd/yyyy"))
-fire_calls_2018 = fire_calls_2018.withColumn("Month", month("CallDate"))
-highest_calls_month = fire_calls_2018.groupBy("Month").count().orderBy(desc("count"))
-highest_calls_month.show()
+
 
 
 no_of_calls_2018 = df_fire_calls.filter(col("CallDate").like("%2018%"))
@@ -53,11 +49,10 @@ Then I have aggregated fire call counts per month and ordering by highest count 
 '''
 
 # Q3: Which neighborhood in San Francisco generated the most fire calls in 2018?
-neighborhood_fire_calls_2018 = fire_calls_2018.groupBy("Neighborhood").agg(count("*").alias("NumberofCalls")).orderBy(desc("NumberofCalls"))
-neighborhood_fire_calls_2018.show(5, truncate=False)
 
 
-fire_calls_by_neighborhood = fire_calls_2018.groupBy("Neighborhood").count().withColumnRenamed("count", "TotalFireCalls").orderBy(desc("TotalFireCalls"))
+
+fire_calls_by_neighborhood = no_of_calls_2018.groupBy("Neighborhood").count().withColumnRenamed("count", "TotalFireCalls").orderBy(desc("TotalFireCalls"))
 fire_calls_by_neighborhood.show(5, truncate=False)
 fire_calls_by_neighborhood.show(5, truncate=False)
 
@@ -74,24 +69,24 @@ Displaying the top 5 neighborhoods with the highest number of incidents.
 
 
 # Q4: Which neighborhoods had the worst response times to fire calls in 2018?
-neighborhood_response_times = fire_calls_2018.groupBy("Neighborhood").agg(avg("Delay").alias("AverageDelay"))
-neighborhoods_worst_response_times = neighborhood_response_times.orderBy(desc("AverageDelay"))
-neighborhoods_worst_response_times.show()
-
-response_time_by_neighborhood = fire_calls_2018.groupBy("Neighborhood").count().withColumnRenamed("count", "TotalFireCalls").orderBy(desc("TotalFireCalls"))
-response_time_by_neighborhood.show()
+worst_response_times = (
+    no_of_calls_2018.groupBy("Neighborhood")
+    .agg(avg("Delay").alias("AverageInDelay"))  # Calculate average response time
+    .orderBy(desc("AverageInDelay"))  # Order neighborhoods by the worst response times (highest delay)
+)
+worst_response_times.show(20, truncate=False)
 
 '''
 Grouping the data by "Neighborhood" using groupBy, so all fire calls for each area are collected together using fire_calls_2018
-Counting the total number of fire calls for each neighborhood using count()
-Renaming the "count" column to "TotalFireCalls" for better readability using withColumnRenamed
-Sorting the results in descending order to identify the neighborhoods with the most fire calls using orderBy() and desc()
-Displaying the top 5 neighborhoods with the highest number of incidents
+Calculating the average response time using agg(avg("Delay"))
+Renaming the column to "AverageDelay" using .alias("AverageInDelay")
+Sorting in descending order using orderBy(desc("AverageInDelay"))
+Displaying the top results using .show(20, truncate=False)
 '''
 
 
 # Q5: Which week in the year in 2018 had the most fire calls?
-fire_calls_2018 = fire_calls_2018.withColumn("WeekOfYear", weekofyear("CallDate"))
+fire_calls_2018 = no_of_calls_2018.withColumn("WeekOfYear", weekofyear("CallDate"))
 week_call_counts_2018  = fire_calls_2018.groupBy(weekofyear('CallDate').alias('Week')).count().orderBy('count', ascending=False)
 week_call_counts_2018.show(5, truncate=False)
 '''
@@ -108,11 +103,7 @@ Displaying the top 5 weeks with the highest number of fire calls using show(5, t
 
 
 # Q6: Is there a correlation between neighborhood, zip code, and number of fire calls?
-neighborhood_zipcode_correlation = (fire_calls_2018
-                                   .groupBy("Neighborhood", "Zipcode")
-                                   .agg(count("*").alias("FireCallCount"))
-                                   .orderBy("Neighborhood", "Zipcode"))
-neighborhood_zipcode_correlation.show(10, truncate=False)
+
 
 
 
