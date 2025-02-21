@@ -54,7 +54,7 @@ Then I have aggregated fire call counts per month and ordering by highest count 
 
 fire_calls_by_neighborhood = no_of_calls_2018.groupBy("Neighborhood").count().withColumnRenamed("count", "TotalFireCalls").orderBy(desc("TotalFireCalls"))
 fire_calls_by_neighborhood.show(5, truncate=False)
-fire_calls_by_neighborhood.show(5, truncate=False)
+
 
 '''
 Grouping the data by "Neighborhood" using groupby, so all fire calls for each area are collected together using fire_calls_2018
