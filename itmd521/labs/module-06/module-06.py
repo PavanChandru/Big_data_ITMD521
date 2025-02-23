@@ -1,6 +1,6 @@
 import sys
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, when
+from pyspark.sql.functions import col, when, desc
 
 # Get file path from command-line argument
 file_path = sys.argv[1] 
@@ -58,3 +58,10 @@ ELSE 'Early'
 END AS Flight_Delays
 FROM us_delay_flights_tbl
 ORDER BY origin, delay DESC""").show(10)
+
+
+#Expressing the above three Queries with an equivalesnt DataFrame API query
+
+(flight_data.select("distance", "origin", "destination")
+.where(col("distance") > 1000)
+.orderBy(desc("distance"))).show(10)
