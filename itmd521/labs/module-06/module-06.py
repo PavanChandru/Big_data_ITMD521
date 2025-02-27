@@ -150,4 +150,4 @@ departure_delays_ord.show(10)
 departure_delays_ord.write.mode("overwrite").parquet("ord_departure_delays.parquet")
 
 # Stopping SparkSession
-spark.stop()
+spark_session.stop()
