@@ -134,7 +134,7 @@ Save as type Parquet
 '''
 
 # Reading the content of the parquet file into a DataFrame
-departure_delays_df = spark_session.read.parquet("flight_data.parquet")
+departure_delays_df = spark_session.read.parquet("parquet_data")
 
 
 # Selecting records with ORD as the origin
