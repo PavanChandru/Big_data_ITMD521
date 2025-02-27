@@ -26,7 +26,10 @@ flight_data.show(n=10, truncate=False)
 # Create temporary view
 flight_data.createOrReplaceTempView("us_delay_flights_table")
 
+
+# PART 1
 # Query 1: Find flights with distance > 1000 miles
+print("Query 1: Flights with distance greater than 1000 miles")
 spark.sql("""
     SELECT distance, origin, destination
     FROM us_delay_flights_table
@@ -35,6 +38,7 @@ spark.sql("""
 """).show(10) 
 
 # Query 2: Find flights from SFO to ORD with delay > 2 hours
+print("Query 2: Flights with delays over 2 hours from SFO to ORD")
 spark.sql("""
     SELECT date, delay, origin, destination
     FROM us_delay_flights_table
@@ -43,6 +47,7 @@ spark.sql("""
 """).show(10)
 
 # Query 3: Categorizing flight delays
+print("Query 3: Categorizing flight delays")
 spark.sql("""
     SELECT delay, origin, destination,
         CASE
@@ -57,16 +62,17 @@ spark.sql("""
     ORDER BY origin, delay DESC
 """).show(10)
 
-# Equivalent DataFrame API Queries
+# Expressing the above code with equivalent DataFrame API Queries
 flight_data.select("distance", "origin", "destination") \
     .filter(col("distance") > 1000) \
     .orderBy(desc("distance")) \
     .show(10)
 
-# PART 2: Create Hive Table
+# PART 2: 
+# Create Hive Table
 flight_data.write.mode("overwrite").saveAsTable("us_delay_flights_tbl")
 
-# Filter flights from ORD between March 1-15
+# Create a temporary view of flights departing from Chicago (ORD) between March 1st and March 15th
 flights_chicago = spark.sql("""
     SELECT *
     FROM us_delay_flights_tbl
@@ -78,12 +84,14 @@ flights_chicago = spark.sql("""
 flights_chicago.createOrReplaceTempView("flights_chicago_temp")
 spark.sql("SELECT * FROM flights_chicago_temp LIMIT 5").show()
 
-# PART 3: Save Data in Different Formats
+# PART 3:
+#  Save Data in Different Formats
 flight_data.write.mode("overwrite").json("json_data")
 flight_data.write.mode("overwrite").option("compression", "lz4").json("output/json_data_lz4")
 flight_data.write.mode("overwrite").parquet("parquet_data")
 
-# PART 4: Read Parquet and Filter ORD Departures
+# PART 4: 
+# Read Parquet and Filter ORD Departures
 departure_delays_df = spark.read.parquet("parquet_data")
 
 departure_delays_ord = departure_delays_df.filter(col("origin") == "ORD")
