@@ -4,7 +4,7 @@ from pyspark import SparkConf
 # Step 1: Initialize Spark Session
 spark = SparkSession.builder \
     .appName("MySQL_PySpark_Integration") \
-    .config("spark.jars", "~/pchandramouleswara/itmd521/labs/module-07/mysql-connector-j-8.0.33.jar") \
+    .config("spark.jars", "/home/vagrant/pchandramouleswara/itmd521/labs/module-07/mysql-connector-j-8.0.33.jar") \
     .getOrCreate()
 
 
@@ -37,9 +37,9 @@ joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.em
 
 
 #To write it into a paraquet file
-joined_df.write.mode("overwrite").parquet("~/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output")
+joined_df.write.mode("overwrite").parquet("/home/vagrant/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output")
 
-output_parquet_path =  "~/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output"
+output_parquet_path =  "/home/vagrant/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output"
 
 #  Read the Parquet file back into a DataFrame
 parquet_df = spark.read.parquet(output_parquet_path)
