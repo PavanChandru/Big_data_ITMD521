@@ -26,7 +26,7 @@ departments_df = spark.read.jdbc(url=jdbc_url, table='departments', properties=m
 current_dept_emp_df = spark.read.jdbc(url=jdbc_url, table='current_dept_emp', properties=mysql_properties)
 
 #  Perform the join between employees and salaries DataFrames
-joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no)
+joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no, "inner")
 
 # Show a preview of the data
 joined_df.show(10)
