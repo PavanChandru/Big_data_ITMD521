@@ -25,12 +25,18 @@ dept_emp_df = spark.read.jdbc(url=jdbc_url, table='dept_emp', properties=mysql_p
 departments_df = spark.read.jdbc(url=jdbc_url, table='departments', properties=mysql_properties)
 current_dept_emp_df = spark.read.jdbc(url=jdbc_url, table='current_dept_emp', properties=mysql_properties)
 
-# Rename the 'emp_no' column in the salaries_df to avoid conflict during join
-salaries_df = salaries_df.withColumnRenamed("emp_no", "salary_emp_no")
-
-#  Perform the join between employees and salaries DataFrames
-joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no, "inner").drop("salary_emp_no")# dropping it after join
-
+# Perform the join between employees and salaries DataFrames
+joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no, "inner") \
+    .select(
+        employees_df["emp_no"], 
+        employees_df["first_name"], 
+        employees_df["last_name"], 
+        employees_df["gender"], 
+        employees_df["hire_date"],
+        salaries_df["salary"], 
+        salaries_df["from_date"], 
+        salaries_df["to_date"]
+    )
 # Show a preview of the data
 joined_df.show(10)
 
