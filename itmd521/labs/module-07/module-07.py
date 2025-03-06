@@ -4,7 +4,7 @@ from pyspark import SparkConf
 # Step 1: Initialize Spark Session
 spark = SparkSession.builder \
     .appName("MySQL_PySpark_Integration") \
-    .config("spark.jars", "/home/vagrant/pchandramouleswara/itmd521/labs/module-07/mysql-connector-j-8.0.33.jar") \
+    .config("spark.jars", "~/pchandramouleswara/itmd521/labs/module-07/mysql-connector-j-8.0.33.jar") \
     .getOrCreate()
 
 
@@ -28,18 +28,38 @@ dept_emp_df = spark.read.jdbc(url=jdbc_url, table='dept_emp', properties= mysql_
 departments_df = spark.read.jdbc(url=jdbc_url, table='departments', properties= mysql_properties)
 current_dept_emp_df = spark.read.jdbc(url=jdbc_url, table='current_dept_emp', properties= mysql_properties)
 
-'''# List of table names to process
-table_names = [
-    "current_dept_emp", "departments", "dept_emp", 
-    "dept_emp_latest_date", "dept_manager", 
-    "employees", "salaries", "titles"
-]
+
+print(f"Showing data from table Titles: {titles_df}")
+titles_df.show(10)
+
+#Joinsjoined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no)
+joined_df = employees_df.join(salaries_df, employees_df.emp_no == salaries_df.emp_no)
 
 
-# Loop through all the tables and load them into DataFrames
-for table_name in table_names:
-    jdbcDF = spark.read.jdbc(url=jdbc_url, table=table_name, properties=properties)
+#To write it into a paraquet file
+joined_df.write.mode("overwrite").parquet("~/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output")
 
-# Show the DataFrame 
-print(f"Showing data from table: {table_name}")
-jdbcDF.show()'''
+output_parquet_path =  "~/pchandramouleswara/itmd521/labs/module-07/employee_salaries_parquet_output"
+
+#  Read the Parquet file back into a DataFrame
+parquet_df = spark.read.parquet(output_parquet_path)
+
+#  Write the DataFrame back to MySQL with partitioning
+parquet_df.write \
+    .format('jdbc') \
+    .option('url', jdbc_url) \
+    .option('dbtable', 'employee_salaries') \
+    .option('user', 'worker') \
+    .option('password', 'cluster') \
+    .option('driver', 'com.mysql.cj.jdbc.Driver') \
+    .option('numPartitions', 4) \
+    .mode('overwrite') \
+    .save()
+
+print('Data successfully processed and saved.')
+
+# Stop the Spark session
+spark.stop()
+
+
+
