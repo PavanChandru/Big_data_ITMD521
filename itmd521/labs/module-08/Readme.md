@@ -29,6 +29,10 @@ Using this template, provide a screenshot from the Minio consul, inside your buc
 
 **Place Screenshot here**
 
+![alt text](images/MINIO1.png)
+
+![alt text](images/MINIO2.png)
+
 ### Deliverable
 
 Create a sub-folder named: `module-08` under the `itmd-521` folder. Place this deliverable with included screenshot there.
